@@ -28,13 +28,13 @@ public class Associació {
             try {
                 socis[i].join();
             } catch (InterruptedException e) {
-                e.getMessage();
+                e.printStackTrace();
             }
         }
     }
 
     public void mostraBalancComptes() {
-        System.out.printf("Saldo: ", Compte.getInstance().getSaldo());
+        System.out.println("Saldo: " + Compte.getInstance().getSaldo() + ",00");
     }
 
     

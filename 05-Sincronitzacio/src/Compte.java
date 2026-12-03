@@ -14,11 +14,15 @@ public class Compte {
          return single_instance;
     }
 
-    public int getSaldo() {
+    public synchronized int getSaldo() {
         return saldo;
     }
 
-    public void setSaldo(int saldo) {
+    public synchronized void setSaldo(int saldo) {
         this.saldo = saldo;
+    }
+
+    public synchronized void actualitzaSaldo(int variacio) {
+        saldo += variacio;
     }
 }

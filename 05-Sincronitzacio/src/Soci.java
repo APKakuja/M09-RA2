@@ -26,9 +26,9 @@ public class Soci extends Thread {
         for (int mes = 0; mes < totalMesos; mes++) {
 
             if (mes % 2 == 0) {
-                compte.setSaldo(compte.getSaldo() + (int) aportacio);
+                compte.actualitzaSaldo((int) aportacio);
             } else {
-                compte.setSaldo(compte.getSaldo() - (int) aportacio);
+                compte.actualitzaSaldo(-(int) aportacio);
             }
 
             try {
