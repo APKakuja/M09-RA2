@@ -5,6 +5,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class Assistent extends Thread {
 
     private static final AtomicInteger SEGUENT_ID = new AtomicInteger();
+    private static final int PROBABILITAT_RESERVA = 50;
 
     private final Esdeveniment esdeveniment;
 
@@ -17,14 +18,10 @@ public class Assistent extends Thread {
     public void run() {
         while (!isInterrupted()) {
             try {
-                if (ThreadLocalRandom.current().nextBoolean()) {
-                    if (esdeveniment.Reserva(this)) {
-                        System.out.println(getName() + " ha fet una reserva. Places disponibles: "
-                                + esdeveniment.getPlacesDisponibles());
-                    } else {
-                        System.out.println(getName() + " ja tenia una reserva. Places disponibles: "
-                                + esdeveniment.getPlacesDisponibles());
-                    }
+                if (ThreadLocalRandom.current().nextInt(100) < PROBABILITAT_RESERVA) {
+                    esdeveniment.Reserva(this);
+                    System.out.println(getName() + " ha fet una reserva. Places disponibles: "
+                            + esdeveniment.getPlacesDisponibles());
                 } else if (esdeveniment.CancelaReserva(this)) {
                     System.out.println(getName() + " ha cancel·lat una reserva. Places disponibles: "
                             + esdeveniment.getPlacesDisponibles());

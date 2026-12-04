@@ -4,24 +4,22 @@ import java.util.Objects;
 
 public class Esdeveniment {
 
+    private static final int MAX_PLACES = 10;
+
     private final List<Assistent> assistents;
     private int placesDisponibles;
 
     public Esdeveniment(int placesMaximes) {
-        if (placesMaximes < 0) {
-            throw new IllegalArgumentException("El nombre de places no pot ser negatiu.");
+        if (placesMaximes < 0 || placesMaximes > MAX_PLACES) {
+            throw new IllegalArgumentException("El nombre de places ha d'estar entre 0 i " + MAX_PLACES + ".");
         }
 
         this.assistents = new ArrayList<>();
         this.placesDisponibles = placesMaximes;
     }
 
-    public synchronized boolean Reserva(Assistent assistent) throws InterruptedException {
+    public synchronized void Reserva(Assistent assistent) throws InterruptedException {
         Objects.requireNonNull(assistent, "L'assistent no pot ser null.");
-
-        if (assistents.contains(assistent)) {
-            return false;
-        }
 
         while (placesDisponibles == 0) {
             wait();
@@ -29,7 +27,6 @@ public class Esdeveniment {
 
         assistents.add(assistent);
         placesDisponibles--;
-        return true;
     }
 
     public synchronized boolean CancelaReserva(Assistent assistent) {
