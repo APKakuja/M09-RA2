@@ -11,15 +11,71 @@ public class Filosof extends Thread {
         this.forquillaEsquerra = forquillaEsquerra;
     }
 
-    private static void menjar() {
+    private void menjar() {
+        while (!isInterrupted()) {
+            if (Boolean.FALSE.equals(forquillaEsquerra.getInUse())) {
+                forquillaEsquerra.setInUse(true);
+                System.out.println("Filòsof: " + getName() + " agafa la forquilla esquerra "
+                    + forquillaEsquerra.getNumero());
 
+                if (Boolean.FALSE.equals(forquillaDreta.getInUse())) {
+                    forquillaDreta.setInUse(true);
+                    System.out.println("Filòsof: " + getName() + " agafa la forquilla dreta "
+                        + forquillaDreta.getNumero());
+                    System.out.println("Filòsof: " + getName() + " menja");
+
+                    try {
+                        dormir(1000 + (int) (Math.random() * 1001));
+                    } finally {
+                        forquillaDreta.setInUse(false);
+                        forquillaEsquerra.setInUse(false);
+                    }
+
+                    if (!isInterrupted()) {
+                        gana = 0;
+                        System.out.println("Filòsof: " + getName() + " ha acabat de menjar");
+                    }
+                    return;
+                }
+
+                forquillaEsquerra.setInUse(false);
+                System.out.println("Filòsof: " + getName() + " deixa l'esquerra ("
+                    + forquillaEsquerra.getNumero() + ") i espera (dreta ocupada)");
+            } else {
+                System.out.println("Filòsof: " + getName() + " espera (esquerra ocupada)");
+            }
+
+            if (!dormir(500 + (int) (Math.random() * 501))) {
+                return;
+            }
+            gana++;
+            System.out.println("Filòsof: " + getName() + " gana=" + gana);
+        }
     }
 
-    public void pensar() { 
-        try { 
+    private boolean dormir(long millis) {
+        try {
+            Thread.sleep(millis);
+            return true;
+        } catch (InterruptedException e) {
+            interrupt();
+            return false;
+        }
+    }
+
+    public void pensar() {
         System.out.println("Filòsof: " + getName() + " pensant");
-         Thread.sleep(1000); 
-    } catch (InterruptedException e) {} 
+        dormir(1000 + (int) (Math.random() * 1001));
+    }
+
+    @Override
+    public void run() {
+        while (!isInterrupted()) {
+            pensar();
+            if (!isInterrupted()) {
+                menjar();
+            }
+        }
     }
 
     public int getGana() {

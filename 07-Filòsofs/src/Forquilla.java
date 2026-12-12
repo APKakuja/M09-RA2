@@ -9,7 +9,7 @@ public class Forquilla {
     }
 
     public Forquilla() {
-        
+        this(false, 0);
     }
 
 
