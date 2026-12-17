@@ -21,6 +21,9 @@ public class Forquilla {
 
     public synchronized void setPropietari(int propietari) {
         this.propietari = propietari;
+        if (propietari == LLIURE) {
+            notifyAll();
+        }
     }
 
     public synchronized boolean isEnUs() {
@@ -34,8 +37,24 @@ public class Forquilla {
         propietari = id;
     }
 
-    public synchronized void deixar() {
-        propietari = LLIURE;
-        notifyAll();
+    public synchronized boolean intentarAgafar(int id) {
+        if (propietari != LLIURE) {
+            return propietari == id;
+        }
+        propietari = id;
+        return true;
+    }
+
+    public synchronized void esperarAlliberament(long millis) throws InterruptedException {
+        if (propietari != LLIURE) {
+            wait(millis);
+        }
+    }
+
+    public synchronized void deixar(int id) {
+        if (propietari == id) {
+            propietari = LLIURE;
+            notifyAll();
+        }
     }
 }
